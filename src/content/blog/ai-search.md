@@ -2,7 +2,7 @@
 title: "用AI解锁技术调研的新姿势"
 description: "以 STORM 为例体验 AI 辅助技术调研，说明它如何围绕主题检索、提问、整合资料，并生成结构化研究报告。"
 pubDate: 2024-07-15
-category: "AI探索"
+category: "效率"
 tags:
   - "AI"
   - "智能体"

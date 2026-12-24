@@ -2,7 +2,7 @@
 title: "《深入理解AI Agent：设计原理与工程实践》笔记：构建可靠Agent的核心方法"
 description: "整理《深入理解AI Agent：设计原理与工程实践》的核心工程要点，涵盖循环本质、上下文工程、Harness、记忆、工具、评估与五个设计模式。"
 pubDate: 2026-08-28
-category: "AI探索"
+category: "工程"
 tags:
   - "AI"
   - "智能体"

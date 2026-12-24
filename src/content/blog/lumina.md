@@ -2,7 +2,7 @@
 title: "Lumina：让高价值内容真正沉淀下来"
 description: "介绍 Lumina 的产品定位和核心能力，说明它如何通过采集、AI 理解、内容管理、沉浸阅读和复用沉淀高价值内容。"
 pubDate: 2026-04-21
-category: "个人产品"
+category: "产品"
 tags:
   - "知识管理"
   - "内容沉淀"

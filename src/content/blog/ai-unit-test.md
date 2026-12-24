@@ -2,7 +2,7 @@
 title: "关于AI单侧提效的一点思考"
 description: "围绕单元测试的价值、编写痛点和工具链，实践 AI 生成单测的工作流，分析它在提效、边界覆盖和人工验收中的作用。"
 pubDate: 2025-12-10
-category: "AI探索"
+category: "工程"
 tags:
   - "AI"
   - "单元测试"

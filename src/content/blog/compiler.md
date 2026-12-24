@@ -2,7 +2,7 @@
 title: "编译器前端&中端基础知识"
 description: "系统梳理编译器前端和中端基础，覆盖词法分析、语法分析、语义分析、中间代码表示以及 LLVM 优化流程。"
 pubDate: 2024-03-26
-category: "技术随笔"
+category: "工程"
 tags:
   - "编译原理"
 draft: false

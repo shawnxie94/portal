@@ -2,7 +2,7 @@
 title: "想提高阅读代码的效率？试试这些工具吧！"
 description: "对比 Source Insight、Understand 和 Sourcetrail 三类代码阅读工具，说明它们在可视化、检索和分析中的适用场景。"
 pubDate: 2024-01-04
-category: "技术提效"
+category: "效率"
 tags:
   - "可视化"
   - "阅读"

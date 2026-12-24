@@ -2,7 +2,7 @@
 title: "Infinitum：懒人阅读方案 2.0，让信息聚合真正跑起来"
 description: "介绍 Infinitum 如何把漏斗式阅读工作流产品化，覆盖智能采集、AI 分析、事件聚合、日报生成、公开 Feed 和互动能力。"
 pubDate: 2026-05-05
-category: "个人产品"
+category: "产品"
 tags:
   - "RSS"
   - "AI"

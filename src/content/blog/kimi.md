@@ -2,7 +2,7 @@
 title: "我的内容创作最强搭子——Kimi"
 description: "回顾 Kimi 在个人内容创作中的使用演进，从热点整理到浏览器插件，再到资料收集和文章辅助写作的工作流升级。"
 pubDate: 2024-10-12
-category: "AI探索"
+category: "效率"
 tags:
   - "AI"
   - "技术调研"

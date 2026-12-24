@@ -2,7 +2,7 @@
 title: "LLM为何能精确构建MCP服务入参？"
 description: "解释 LLM 为何能构建 MCP 服务入参：关键不在模型实时读接口，而在智能体框架注入的工具描述、参数 schema 和调用流程。"
 pubDate: 2025-05-26
-category: "技术随笔"
+category: "工程"
 tags:
   - "智能体"
   - "MCP"

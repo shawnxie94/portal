@@ -2,7 +2,7 @@
 title: "编程史上的趣事（一）"
 description: "整理编程史上一些轻松有趣的故事，包括第一位程序员、语言起源、经典名言、Bug 由来和 COBOL 的现实影响。"
 pubDate: 2024-12-01
-category: "肖恩杂谈"
+category: "随笔"
 tags:
   - "编程史"
 draft: false

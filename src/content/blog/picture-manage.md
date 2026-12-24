@@ -2,7 +2,7 @@
 title: "文章图片自动管理方案：Github + PicGo + jsDelivr + Obsidian"
 description: "记录用 GitHub、PicGo、jsDelivr 和 Obsidian 搭建文章图片自动上传与管理流程，降低写作中的图片维护成本。"
 pubDate: 2024-11-23
-category: "技术提效"
+category: "效率"
 tags:
   - "自动化"
   - "写作工具"

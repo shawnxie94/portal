@@ -2,7 +2,7 @@
 title: "AI结对编程实战：打造智能文章知识库全记录（附9条心得）"
 description: "记录一次用 Trae、OpenCode 和 GLM-4.7 结对开发智能文章知识库的全过程，复盘需求、架构、实现和 AI 编程心得。"
 pubDate: 2026-01-23
-category: "AI探索"
+category: "工程"
 tags:
   - "AI"
   - "知识库"

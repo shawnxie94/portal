@@ -18,7 +18,12 @@ const title = currentPage > 1 ? `肖恩技术周刊 - 第 ${currentPage} 页` : 
 ---
 
 <BaseLayout title={title} description="肖恩技术周刊归档，持续记录 AI、工程效率与技术观察。">
-  <PageHeader eyebrow="Weekly" title="肖恩技术周刊" />
+  <PageHeader eyebrow="Weekly" title="肖恩技术周刊">
+    <a slot="meta" class="page-header-link" href="/weekly/rss.xml">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.6 17.2a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6ZM3.8 9.6c5.85 0 10.6 4.75 10.6 10.6h-2.55a8.05 8.05 0 0 0-8.05-8.05V9.6Zm0-6.4c9.39 0 17 7.61 17 17h-2.55c0-7.98-6.47-14.45-14.45-14.45V3.2Z" /></svg>
+      <span>RSS 订阅</span>
+    </a>
+  </PageHeader>
   <div class="shell">
     <section class="section">
       <div class="article-list">

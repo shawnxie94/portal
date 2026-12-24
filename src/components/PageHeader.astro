@@ -6,6 +6,7 @@ interface Props {
 }
 
 const { eyebrow, title, description } = Astro.props;
+const hasMeta = Astro.slots.has("meta");
 ---
 
 <section class="page-header">
@@ -13,5 +14,10 @@ const { eyebrow, title, description } = Astro.props;
     {eyebrow && <p class="eyebrow">{eyebrow}</p>}
     <h1 class="page-title">{title}</h1>
     {description && <p class="page-description">{description}</p>}
+    {hasMeta && (
+      <div class="page-header-meta">
+        <slot name="meta" />
+      </div>
+    )}
   </div>
 </section>

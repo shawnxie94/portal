@@ -2,7 +2,7 @@
 title: "打造更好用的Mac终端：iTerm2 + zsh + OhMyZsh"
 description: "一步步配置更顺手的 Mac 终端环境，覆盖 Homebrew、iTerm2、zsh、Oh My Zsh 和常用主题插件。"
 pubDate: 2024-11-28
-category: "技术提效"
+category: "效率"
 tags:
   - "Mac"
   - "教程"

@@ -2,7 +2,7 @@
 title: "信息过载时代，我的漏斗式阅读工作流"
 description: "完整拆解一套漏斗式阅读工作流，说明如何用 RSS、FreshRSS、Digest、AI 精选和个人画像处理信息过载。"
 pubDate: 2026-03-17
-category: "技术提效"
+category: "效率"
 tags:
   - "RSS"
   - "自动化"

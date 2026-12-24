@@ -2,7 +2,7 @@
 title: "看不懂正则表达式？试试可视化工具吧！"
 description: "介绍 regex-vis 正则可视化工具的使用方式和基本原理，并通过邮箱、域名、IP、URL、HTML 标签等案例辅助理解。"
 pubDate: 2024-05-21
-category: "技术提效"
+category: "效率"
 tags:
   - "可视化"
   - "正则表达式"

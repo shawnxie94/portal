@@ -2,7 +2,7 @@
 title: "代码变更影响分析"
 description: "介绍基于 Java 静态分析生成方法调用拓扑，并结合 Git Diff 识别代码变更影响面的实现方案与关键代码。"
 pubDate: 2023-11-10
-category: "技术随笔"
+category: "工程"
 tags:
   - "可视化"
   - "Git"

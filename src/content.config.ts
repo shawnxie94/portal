@@ -1,6 +1,7 @@
 import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
+import { blogCategories } from "./lib/categories";
 
 const blog = defineCollection({
   loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/blog", retainBody: true }),
@@ -9,7 +10,7 @@ const blog = defineCollection({
     description: z.string().optional(),
     pubDate: z.coerce.date(),
     updatedDate: z.coerce.date().optional(),
-    category: z.string().optional(),
+    category: z.enum(blogCategories).optional(),
     tags: z.array(z.string()).default([]),
     draft: z.boolean().default(false),
     originalPath: z.string().optional(),

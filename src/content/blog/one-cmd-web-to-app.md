@@ -2,7 +2,7 @@
 title: "用一行命令把任意网站变成桌面应用"
 description: "介绍用 Nativefier 一行命令把任意网站打包成桌面应用的方法，并补充常用包下载、命令参数和底层原理。"
 pubDate: 2024-09-28
-category: "技术提效"
+category: "效率"
 tags:
   - "Mac"
   - "教程"

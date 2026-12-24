@@ -2,7 +2,7 @@
 title: "TCP Fast Open"
 description: "从三次握手的延迟问题切入，讲解 TCP Fast Open 的 Cookie 机制、优缺点、Linux 开启方式和抓包验证过程。"
 pubDate: 2025-02-10
-category: "技术随笔"
+category: "工程"
 tags:
   - "网络"
 draft: false

@@ -18,7 +18,7 @@ const content = `---
 title: ${JSON.stringify(title)}
 description: ""
 pubDate: ${today}
-category: "技术笔记"
+category: "工程"
 tags: []
 ---
 

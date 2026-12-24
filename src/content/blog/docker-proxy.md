@@ -2,7 +2,7 @@
 title: "自建Docker镜像代理加速"
 description: "记录通过 Cloudflare Pages 自建 Docker Hub 镜像代理的步骤，包含仓库部署、镜像路径改写和 Docker 加速配置。"
 pubDate: 2024-09-05
-category: "技术提效"
+category: "效率"
 tags:
   - "Docker"
   - "教程"

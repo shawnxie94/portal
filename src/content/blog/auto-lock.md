@@ -2,7 +2,7 @@
 title: "离开工位老是忘记锁屏？试着让电脑自动完成这事吧！"
 description: "整理 Windows 和 Mac 上离开工位自动锁屏的实现方式，用系统设置、脚本和自动化工具减少忘记锁屏的安全风险。"
 pubDate: 2024-04-08
-category: "技术提效"
+category: "效率"
 tags:
   - "自动化"
   - "Mac"

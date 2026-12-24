@@ -3,13 +3,15 @@ import { getCollection } from "astro:content";
 import ArticleCard from "../../components/ArticleCard.astro";
 import PageHeader from "../../components/PageHeader.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import { blogCategories } from "../../lib/categories";
 import { blogCardDescription, entrySlug, groupBy, isPublished, sortByDate } from "../../lib/content";
 
 const pageSize = 10;
 const posts = sortByDate((await getCollection("blog")).filter(isPublished));
-const categories = [...groupBy(posts, (post) => post.data.category ?? "未分类").entries()]
-  .map(([name, items]) => ({ name, count: items.length }))
-  .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, "zh-CN"));
+const categoryCounts = groupBy(posts, (post) => post.data.category ?? "未分类");
+const categories = blogCategories
+  .map((name) => ({ name, count: categoryCounts.get(name)?.length ?? 0 }))
+  .filter((category) => category.count > 0);
 ---
 
 <BaseLayout title="博客" description="肖恩的技术博客，记录 AI 工具、工程效率、独立开发、信息管理、编程实践和个人成长文章。">

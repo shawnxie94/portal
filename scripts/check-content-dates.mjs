@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const contentDir = path.join(root, "src/content/blog");
+const allowedCategories = new Set(["工程", "效率", "产品", "随笔"]);
 const today = startOfDayInShanghai(new Date());
 const files = await listMarkdownFiles(contentDir);
 const issues = [];
@@ -15,6 +16,10 @@ for (const file of files) {
   if (!frontmatter) {
     issues.push({ file, message: "缺少 frontmatter。" });
     continue;
+  }
+
+  if (!frontmatter.category || !allowedCategories.has(frontmatter.category)) {
+    issues.push({ file, message: `category 缺失或不在允许分类内（${[...allowedCategories].join("、")}）。` });
   }
 
   const pubDate = parseDate(frontmatter.pubDate);

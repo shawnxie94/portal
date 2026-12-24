@@ -2,7 +2,7 @@
 title: "AI Agent初体验：变革正悄然发生"
 description: "从大模型和智能体概念出发，体验搜索、问答、本地知识库和编程智能体，观察 AI Agent 对工作方式的潜在改变。"
 pubDate: 2025-01-18
-category: "AI探索"
+category: "工程"
 tags:
   - "AI"
   - "智能体"

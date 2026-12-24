@@ -623,9 +623,72 @@ img[data-lightbox="true"] {
   border-color: var(--accent-strong);
 }
 
-.pagination-button:disabled {
+.pagination-button:disabled,
+.pagination-button.is-disabled {
   cursor: not-allowed;
   opacity: 0.45;
+}
+
+.pagination-button {
+  text-decoration: none;
+}
+
+.article-cover {
+  margin: 0 0 1.6em;
+}
+
+.article-cover img {
+  margin: 0 auto;
+}
+
+.issue-nav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+
+.issue-nav-item a {
+  display: grid;
+  gap: 6px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  text-decoration: none;
+  transition: background 140ms ease, box-shadow 140ms ease, transform 140ms ease;
+}
+
+.issue-nav-item a:hover {
+  background: var(--surface-muted);
+  box-shadow: var(--shadow);
+  transform: translate(-2px, -2px);
+}
+
+.issue-nav-next a {
+  text-align: right;
+}
+
+.issue-nav-label {
+  color: var(--subtle);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.issue-nav-item strong {
+  font-size: 0.96rem;
+  line-height: 1.45;
+}
+
+@media (max-width: 640px) {
+  .issue-nav {
+    grid-template-columns: 1fr;
+  }
+
+  .issue-nav-next a {
+    text-align: left;
+  }
 }
 
 .article-shell {

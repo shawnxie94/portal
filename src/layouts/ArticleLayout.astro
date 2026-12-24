@@ -12,10 +12,11 @@ interface Props {
   category?: string;
   tags?: string[];
   image?: string;
+  showCover?: boolean;
   originalPath?: string;
 }
 
-const { title, description, pubDate, updatedDate, category, tags = [], image = "/image.png", originalPath } = Astro.props;
+const { title, description, pubDate, updatedDate, category, tags = [], image = "/image.png", showCover = false, originalPath } = Astro.props;
 const canonical = new URL(Astro.url.pathname, site.url).toString();
 const absoluteImage = new URL(image, site.url).toString();
 const publishedTime = pubDate.toISOString();
@@ -71,8 +72,14 @@ const articleJsonLd = {
       )}
     </header>
     <div class="article-content">
+      {showCover && image && image !== "/image.png" && (
+        <figure class="article-cover">
+          <img src={image} alt={title} loading="eager" decoding="async" />
+        </figure>
+      )}
       <slot />
     </div>
+    <slot name="after-content" />
     <Comments discussionTerm={originalPath} />
   </article>
 </BaseLayout>

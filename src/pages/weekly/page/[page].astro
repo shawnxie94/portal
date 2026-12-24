@@ -1,0 +1,16 @@
+---
+import type { GetStaticPathsOptions } from "astro";
+import { getCollection } from "astro:content";
+import WeeklyList from "../../../components/WeeklyList.astro";
+import { isPublished, sortByIssue } from "../../../lib/content";
+
+export async function getStaticPaths({ paginate }: GetStaticPathsOptions) {
+  const PAGE_SIZE = 12;
+  const issues = sortByIssue((await getCollection("weekly")).filter(isPublished));
+  return paginate(issues, { pageSize: PAGE_SIZE }).filter((entry) => entry.params.page !== "1");
+}
+
+const { page } = Astro.props;
+---
+
+<WeeklyList items={page.data} currentPage={page.currentPage} lastPage={page.lastPage} />

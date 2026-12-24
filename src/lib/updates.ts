@@ -1,5 +1,5 @@
-import type { BlogEntry } from "./content";
-import { blogCardDescription, entrySlug, isPublished } from "./content";
+import type { BlogEntry, WeeklyEntry } from "./content";
+import { blogCardDescription, entrySlug, isPublished, weeklyCardDescription } from "./content";
 import { stripMarkdownLinks } from "./markdown";
 
 export interface UpdateItem {
@@ -30,6 +30,7 @@ interface AffUpdateSource {
 
 interface BuildUpdatesInput {
   posts: BlogEntry[];
+  weekly?: WeeklyEntry[];
   projects?: ProjectUpdateSource[];
   affItems?: AffUpdateSource[];
 }
@@ -85,6 +86,18 @@ function buildArticleUpdates(posts: BlogEntry[]): SortableUpdateItem[] {
   });
 }
 
+function buildWeeklyUpdates(weekly: WeeklyEntry[] = []): SortableUpdateItem[] {
+  return weekly.filter(isPublished).map((item) => ({
+    date: dateKey(item.data.pubDate),
+    title: item.data.title,
+    description: compactText(weeklyCardDescription(item)),
+    url: `/weekly/${item.data.issue}/`,
+    type: "周刊",
+    sortTime: item.data.pubDate.valueOf(),
+    priority: 15,
+  }));
+}
+
 function buildProjectUpdates(projects: ProjectUpdateSource[] = []): SortableUpdateItem[] {
   return projects
     .filter((project) => project.updatedAt)
@@ -115,6 +128,7 @@ export function buildUpdates(input: BuildUpdatesInput | BlogEntry[]): UpdateItem
   const source = Array.isArray(input) ? { posts: input } : input;
   const items = [
     ...buildArticleUpdates(source.posts),
+    ...buildWeeklyUpdates(source.weekly),
     ...buildProjectUpdates(source.projects),
     ...buildAffUpdates(source.affItems),
   ];

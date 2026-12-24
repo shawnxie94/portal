@@ -1,0 +1,60 @@
+---
+import ArticleCard from "./ArticleCard.astro";
+import PageHeader from "./PageHeader.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import type { WeeklyEntry } from "../lib/content";
+import { weeklyCardDescription } from "../lib/content";
+
+interface Props {
+  items: WeeklyEntry[];
+  currentPage: number;
+  lastPage: number;
+}
+
+const { items, currentPage, lastPage } = Astro.props;
+const pageUrl = (page: number) => (page <= 1 ? "/weekly/" : `/weekly/page/${page}/`);
+const pages = Array.from({ length: lastPage }, (_, index) => index + 1);
+const title = currentPage > 1 ? `肖恩技术周刊 - 第 ${currentPage} 页` : "肖恩技术周刊";
+---
+
+<BaseLayout title={title} description="肖恩技术周刊归档，持续记录 AI、工程效率与技术观察。">
+  <PageHeader eyebrow="Weekly" title="肖恩技术周刊" />
+  <div class="shell">
+    <section class="section">
+      <div class="article-list">
+        {items.map((item) => (
+          <ArticleCard
+            href={`/weekly/${item.data.issue}/`}
+            title={item.data.title}
+            description={weeklyCardDescription(item)}
+            date={item.data.pubDate}
+            category={`第 ${item.data.issue} 期`}
+          />
+        ))}
+      </div>
+      {lastPage > 1 && (
+        <nav class="pagination" aria-label="周刊分页">
+          {currentPage > 1 ? (
+            <a class="pagination-button" href={pageUrl(currentPage - 1)} rel="prev">上一页</a>
+          ) : (
+            <span class="pagination-button is-disabled" aria-disabled="true">上一页</span>
+          )}
+          <div class="pagination-pages">
+            {pages.map((page) =>
+              page === currentPage ? (
+                <span class="pagination-button" aria-current="page">{page}</span>
+              ) : (
+                <a class="pagination-button" href={pageUrl(page)}>{page}</a>
+              ),
+            )}
+          </div>
+          {currentPage < lastPage ? (
+            <a class="pagination-button" href={pageUrl(currentPage + 1)} rel="next">下一页</a>
+          ) : (
+            <span class="pagination-button is-disabled" aria-disabled="true">下一页</span>
+          )}
+        </nav>
+      )}
+    </section>
+  </div>
+</BaseLayout>

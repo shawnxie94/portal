@@ -1,0 +1,52 @@
+---
+import { getCollection, render } from "astro:content";
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { isPublished, sortByIssue, weeklyCardDescription } from "../../lib/content";
+
+export async function getStaticPaths() {
+  const issues = sortByIssue((await getCollection("weekly")).filter(isPublished));
+  return issues.map((entry, index) => ({
+    params: { slug: String(entry.data.issue) },
+    props: {
+      entry,
+      prevIssue: issues[index + 1] ?? null,
+      nextIssue: issues[index - 1] ?? null,
+    },
+  }));
+}
+
+const { entry, prevIssue, nextIssue } = Astro.props;
+const { Content } = await render(entry);
+const description = weeklyCardDescription(entry);
+---
+
+<ArticleLayout
+  title={entry.data.title}
+  description={description}
+  pubDate={entry.data.pubDate}
+  category={`第 ${entry.data.issue} 期`}
+  tags={entry.data.tags}
+  image={entry.data.image}
+  showCover={Boolean(entry.data.image)}
+  originalPath={entry.data.originalSlug ? `/columns/${entry.data.originalSlug}` : `/weekly/${entry.data.issue}`}
+>
+  <Content />
+  <nav slot="after-content" class="issue-nav" aria-label="周刊翻页">
+    <div class="issue-nav-item">
+      {prevIssue ? (
+        <a href={`/weekly/${prevIssue.data.issue}/`} rel="prev">
+          <span class="issue-nav-label">← 上一期</span>
+          <strong>{prevIssue.data.title}</strong>
+        </a>
+      ) : null}
+    </div>
+    <div class="issue-nav-item issue-nav-next">
+      {nextIssue ? (
+        <a href={`/weekly/${nextIssue.data.issue}/`} rel="next">
+          <span class="issue-nav-label">下一期 →</span>
+          <strong>{nextIssue.data.title}</strong>
+        </a>
+      ) : null}
+    </div>
+  </nav>
+</ArticleLayout>

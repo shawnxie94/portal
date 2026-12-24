@@ -16,4 +16,18 @@ const blog = defineCollection({
   }),
 });
 
-export const collections = { blog };
+const weekly = defineCollection({
+  loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/weekly", retainBody: true }),
+  schema: z.object({
+    issue: z.number().int().positive(),
+    title: z.string(),
+    description: z.string().optional(),
+    pubDate: z.coerce.date(),
+    image: z.string().optional(),
+    tags: z.array(z.string()).default([]),
+    draft: z.boolean().default(false),
+    originalSlug: z.string().optional(),
+  }),
+});
+
+export const collections = { blog, weekly };

@@ -12,9 +12,10 @@ import { blogCardDescription, entrySlug, isPublished, sortByDate } from "../lib/
 import { buildUpdates } from "../lib/updates";
 
 const publishedPosts = (await getCollection("blog")).filter(isPublished);
+const publishedWeekly = (await getCollection("weekly")).filter(isPublished);
 const posts = sortByDate([...publishedPosts]).slice(0, 3);
 const featuredProjects = projects.filter((project) => project.featured).slice(0, 3);
-const updates = buildUpdates({ posts: publishedPosts, projects, affItems });
+const updates = buildUpdates({ posts: publishedPosts, weekly: publishedWeekly, projects, affItems });
 ---
 
 <BaseLayout title={site.title} description={site.description}>

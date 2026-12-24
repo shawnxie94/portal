@@ -1,11 +1,16 @@
 import type { CollectionEntry } from "astro:content";
 
 export type BlogEntry = CollectionEntry<"blog">;
+export type WeeklyEntry = CollectionEntry<"weekly">;
 
 const excerptMaxLength = 120;
 
 export function sortByDate<T extends { data: { pubDate: Date } }>(items: T[]) {
   return items.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+}
+
+export function sortByIssue(items: WeeklyEntry[]) {
+  return items.sort((a, b) => b.data.issue - a.data.issue);
 }
 
 export function formatDate(date: Date | string) {
@@ -91,6 +96,11 @@ export function excerptFromMarkdown(markdown: string, maxLength = excerptMaxLeng
 }
 
 export function blogCardDescription(entry: BlogEntry, maxLength = excerptMaxLength) {
+  const manualDescription = entry.data.description?.trim();
+  return manualDescription || (entry.body ? excerptFromMarkdown(entry.body, maxLength) : "") || "";
+}
+
+export function weeklyCardDescription(entry: WeeklyEntry, maxLength = excerptMaxLength) {
   const manualDescription = entry.data.description?.trim();
   return manualDescription || (entry.body ? excerptFromMarkdown(entry.body, maxLength) : "") || "";
 }

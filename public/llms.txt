@@ -4,6 +4,7 @@
 
 站点地址：https://shawnxie.top/
 RSS：https://shawnxie.top/rss.xml
+周刊 RSS：https://shawnxie.top/weekly/rss.xml
 Sitemap：https://shawnxie.top/sitemap-index.xml
 GitHub：https://github.com/shawnxie94
 X：https://x.com/ShawnXTalk
@@ -19,6 +20,7 @@ X：https://x.com/ShawnXTalk
 ## 重要页面
 
 - 首页：https://shawnxie.top/
+- 周刊：https://shawnxie.top/weekly/
 - 博客：https://shawnxie.top/blog/
 - 项目：https://shawnxie.top/projects/
 - 关于：https://shawnxie.top/about/

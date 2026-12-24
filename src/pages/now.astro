@@ -7,7 +7,12 @@ import { projects } from "../data/projects.mjs";
 import { buildUpdates } from "../lib/updates";
 
 const pageSize = 10;
-const updates = buildUpdates({ posts: await getCollection("blog"), projects, affItems });
+const updates = buildUpdates({
+  posts: await getCollection("blog"),
+  weekly: await getCollection("weekly"),
+  projects,
+  affItems,
+});
 ---
 
 <BaseLayout title="最新动态" description="肖恩聊技术的最新内容动态，聚合近期文章、应用项目、产品更新和推广推荐。">

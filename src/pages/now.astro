@@ -12,7 +12,7 @@ const updates = buildUpdates({
   weekly: await getCollection("weekly"),
   projects,
   affItems,
-});
+}).slice(0, 20);
 ---
 
 <BaseLayout title="最新动态" description="肖恩聊技术的最新内容动态，聚合近期文章、应用项目、产品更新和推广推荐。">

@@ -1,23 +1,5 @@
 export const projects = [
   {
-    slug: "lumina",
-    name: "Lumina",
-    description: "信息管理工作台，覆盖内容采集、AI 解读、知识沉淀和复用。",
-    url: "https://lumina.shawnxie.top/",
-    articleUrl: "/blog/lumina/",
-    updatedAt: "2026-04-21",
-    repo: "https://github.com/shawnxie94/lumina",
-    github: "shawnxie94/lumina",
-    status: "active",
-    stats: {
-      stars: 96,
-      forks: 8,
-      language: "Python",
-    },
-    tags: ["AI", "信息管理"],
-    featured: true,
-  },
-  {
     slug: "infinitum",
     name: "Infinitum",
     description: "基于 RSS 的资讯聚合工作台，用于订阅、筛选和追踪信息流。",
@@ -36,6 +18,24 @@ export const projects = [
     featured: true,
   },
   {
+    slug: "lumina",
+    name: "Lumina",
+    description: "信息管理工作台，覆盖内容采集、AI 解读、知识沉淀和复用。",
+    url: "https://github.com/shawnxie94/lumina",
+    articleUrl: "/blog/lumina/",
+    updatedAt: "2026-04-21",
+    repo: "https://github.com/shawnxie94/lumina",
+    github: "shawnxie94/lumina",
+    status: "archived",
+    stats: {
+      stars: 96,
+      forks: 8,
+      language: "Python",
+    },
+    tags: ["AI", "信息管理"],
+    featured: true,
+  },
+  {
     slug: "readrops-lumina",
     name: "Readrops Lumina",
     description: "Android RSS 阅读器，基于 Readrops 并集成 Lumina 采集能力。",
@@ -44,7 +44,7 @@ export const projects = [
     updatedAt: "2026-06-26",
     repo: "https://github.com/shawnxie94/readrops-lumina",
     github: "shawnxie94/readrops-lumina",
-    status: "active",
+    status: "archived",
     stats: {
       stars: 5,
       forks: 1,

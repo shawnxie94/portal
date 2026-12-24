@@ -29,9 +29,9 @@ X：https://x.com/ShawnXTalk
 
 ## 代表项目
 
-- Lumina：https://shawnxie.top/blog/lumina/
 - Infinitum：https://shawnxie.top/blog/infinitum/
-- Readrops Lumina：https://github.com/shawnxie94/readrops-lumina
+- Lumina（已归档）：https://shawnxie.top/blog/lumina/
+- Readrops Lumina（已归档）：https://github.com/shawnxie94/readrops-lumina
 
 ## 代表文章
 

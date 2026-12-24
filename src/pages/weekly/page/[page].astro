@@ -2,18 +2,19 @@
 import type { GetStaticPathsOptions } from "astro";
 import { getCollection } from "astro:content";
 import WeeklyList from "../../../components/WeeklyList.astro";
-import { isPublished, sortByIssue, weeklyYearCounts } from "../../../lib/content";
+import { isPublished, sortWeeklyByDate, weeklyYearCounts } from "../../../lib/content";
 
 export async function getStaticPaths({ paginate }: GetStaticPathsOptions) {
   const PAGE_SIZE = 12;
-  const issues = sortByIssue((await getCollection("weekly")).filter(isPublished));
-  const years = weeklyYearCounts(issues);
-  return paginate(issues, { pageSize: PAGE_SIZE })
+  const entries = sortWeeklyByDate((await getCollection("weekly")).filter(isPublished));
+  const years = weeklyYearCounts(entries);
+  const totalCount = entries.length;
+  return paginate(entries, { pageSize: PAGE_SIZE })
     .filter((entry) => entry.params.page !== "1")
-    .map((entry) => ({ ...entry, props: { ...entry.props, years } }));
+    .map((entry) => ({ ...entry, props: { ...entry.props, years, totalCount } }));
 }
 
-const { page, years } = Astro.props;
+const { page, years, totalCount } = Astro.props;
 ---
 
-<WeeklyList items={page.data} currentPage={page.currentPage} lastPage={page.lastPage} years={years} />
+<WeeklyList items={page.data} currentPage={page.currentPage} lastPage={page.lastPage} years={years} totalCount={totalCount} />

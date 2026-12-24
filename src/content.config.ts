@@ -19,16 +19,22 @@ const blog = defineCollection({
 
 const weekly = defineCollection({
   loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/weekly", retainBody: true }),
-  schema: z.object({
-    issue: z.number().int().positive(),
-    title: z.string(),
-    description: z.string().optional(),
-    pubDate: z.coerce.date(),
-    image: z.string().optional(),
-    tags: z.array(z.string()).default([]),
-    draft: z.boolean().default(false),
-    originalSlug: z.string().optional(),
-  }),
+  schema: z
+    .object({
+      kind: z.enum(["issue", "summary"]).default("issue"),
+      issue: z.number().int().positive().optional(),
+      title: z.string(),
+      description: z.string().optional(),
+      pubDate: z.coerce.date(),
+      image: z.string().optional(),
+      tags: z.array(z.string()).default([]),
+      draft: z.boolean().default(false),
+      originalSlug: z.string().optional(),
+    })
+    .refine((data) => data.kind === "summary" || data.issue !== undefined, {
+      message: "kind 为 issue 时必须填写 issue。",
+      path: ["issue"],
+    }),
 });
 
 export const collections = { blog, weekly };

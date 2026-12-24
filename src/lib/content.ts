@@ -9,8 +9,25 @@ export function sortByDate<T extends { data: { pubDate: Date } }>(items: T[]) {
   return items.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 }
 
-export function sortByIssue(items: WeeklyEntry[]) {
-  return items.sort((a, b) => b.data.issue - a.data.issue);
+export function sortWeeklyByDate(items: WeeklyEntry[]) {
+  return items.sort(
+    (a, b) =>
+      b.data.pubDate.valueOf() - a.data.pubDate.valueOf() ||
+      (b.data.issue ?? 0) - (a.data.issue ?? 0) ||
+      a.id.localeCompare(b.id),
+  );
+}
+
+export function isWeeklySummary(entry: WeeklyEntry) {
+  return entry.data.kind === "summary";
+}
+
+export function weeklyEntryPath(entry: WeeklyEntry) {
+  return `/weekly/${isWeeklySummary(entry) ? entrySlug(entry) : entry.data.issue}/`;
+}
+
+export function weeklyCategoryLabel(entry: WeeklyEntry) {
+  return isWeeklySummary(entry) ? "年度总结" : `第 ${entry.data.issue} 期`;
 }
 
 export function formatDate(date: Date | string) {
@@ -32,8 +49,8 @@ export function groupBy<T>(items: T[], getKey: (item: T) => string) {
   return groups;
 }
 
-export function weeklyYearCounts(issues: WeeklyEntry[]) {
-  const counts = groupBy(issues, (issue) => String(issue.data.pubDate.getUTCFullYear()));
+export function weeklyYearCounts(entries: WeeklyEntry[]) {
+  const counts = groupBy(entries, (entry) => String(entry.data.pubDate.getUTCFullYear()));
   return [...counts.entries()]
     .map(([year, items]) => ({ year: Number(year), count: items.length }))
     .sort((a, b) => b.year - a.year);

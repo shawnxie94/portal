@@ -1,23 +1,23 @@
 ---
 import { getCollection } from "astro:content";
 import WeeklyList from "../../../../components/WeeklyList.astro";
-import { isPublished, sortByIssue, weeklyYearCounts } from "../../../../lib/content";
+import { isPublished, sortWeeklyByDate, weeklyYearCounts } from "../../../../lib/content";
 
 export async function getStaticPaths() {
-  const issues = sortByIssue((await getCollection("weekly")).filter(isPublished));
-  return weeklyYearCounts(issues).map(({ year }) => ({
+  const entries = sortWeeklyByDate((await getCollection("weekly")).filter(isPublished));
+  return weeklyYearCounts(entries).map(({ year }) => ({
     params: { year: String(year) },
   }));
 }
 
 const PAGE_SIZE = 12;
 const { year } = Astro.params;
-const issues = sortByIssue((await getCollection("weekly")).filter(isPublished));
-const years = weeklyYearCounts(issues);
+const entries = sortWeeklyByDate((await getCollection("weekly")).filter(isPublished));
+const years = weeklyYearCounts(entries);
 const activeYear = Number(year);
-const yearIssues = issues.filter((issue) => issue.data.pubDate.getUTCFullYear() === activeYear);
-const lastPage = Math.max(1, Math.ceil(yearIssues.length / PAGE_SIZE));
-const items = yearIssues.slice(0, PAGE_SIZE);
+const yearEntries = entries.filter((entry) => entry.data.pubDate.getUTCFullYear() === activeYear);
+const lastPage = Math.max(1, Math.ceil(yearEntries.length / PAGE_SIZE));
+const items = yearEntries.slice(0, PAGE_SIZE);
 ---
 
-<WeeklyList items={items} currentPage={1} lastPage={lastPage} years={years} activeYear={activeYear} />
+<WeeklyList items={items} currentPage={1} lastPage={lastPage} years={years} totalCount={entries.length} activeYear={activeYear} />

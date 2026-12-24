@@ -1,7 +1,7 @@
 import rss from "@astrojs/rss";
 import { getCollection } from "astro:content";
 import { site } from "../data/profile";
-import { blogCardDescription, entrySlug, isPublished, weeklyCardDescription } from "../lib/content";
+import { blogCardDescription, entrySlug, isPublished, weeklyCardDescription, weeklyEntryPath } from "../lib/content";
 
 export async function GET(context) {
   const posts = (await getCollection("blog")).filter(isPublished);
@@ -15,12 +15,12 @@ export async function GET(context) {
       link: `/blog/${entrySlug(post)}/`,
       categories: [post.data.category, ...post.data.tags].filter(Boolean),
     })),
-    ...weekly.map((issue) => ({
-      title: issue.data.title,
-      description: weeklyCardDescription(issue),
-      pubDate: issue.data.pubDate,
-      link: `/weekly/${issue.data.issue}/`,
-      categories: ["技术周刊", ...issue.data.tags].filter(Boolean),
+    ...weekly.map((entry) => ({
+      title: entry.data.title,
+      description: weeklyCardDescription(entry),
+      pubDate: entry.data.pubDate,
+      link: weeklyEntryPath(entry),
+      categories: ["技术周刊", ...(entry.data.kind === "summary" ? ["年度总结"] : []), ...entry.data.tags].filter(Boolean),
     })),
   ].sort((a, b) => b.pubDate.valueOf() - a.pubDate.valueOf());
 

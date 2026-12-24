@@ -1,49 +1,63 @@
 ---
 import { getCollection, render } from "astro:content";
 import ArticleLayout from "../../layouts/ArticleLayout.astro";
-import { isPublished, sortByIssue, weeklyCardDescription } from "../../lib/content";
+import {
+  entrySlug,
+  isPublished,
+  isWeeklySummary,
+  sortWeeklyByDate,
+  weeklyCardDescription,
+  weeklyCategoryLabel,
+  weeklyEntryPath,
+} from "../../lib/content";
 
 export async function getStaticPaths() {
-  const issues = sortByIssue((await getCollection("weekly")).filter(isPublished));
-  return issues.map((entry, index) => ({
-    params: { slug: String(entry.data.issue) },
-    props: {
-      entry,
-      prevIssue: issues[index + 1] ?? null,
-      nextIssue: issues[index - 1] ?? null,
-    },
-  }));
+  const entries = sortWeeklyByDate((await getCollection("weekly")).filter(isPublished));
+  return entries.map((entry) => {
+    const peers = entries.filter((candidate) => candidate.data.kind === entry.data.kind);
+    const index = peers.findIndex((candidate) => candidate.id === entry.id);
+    return {
+      params: { slug: isWeeklySummary(entry) ? entrySlug(entry) : String(entry.data.issue) },
+      props: {
+        entry,
+        prevIssue: peers[index + 1] ?? null,
+        nextIssue: peers[index - 1] ?? null,
+      },
+    };
+  });
 }
 
 const { entry, prevIssue, nextIssue } = Astro.props;
 const { Content } = await render(entry);
 const description = weeklyCardDescription(entry);
+const summary = isWeeklySummary(entry);
+const detailPath = summary ? `/weekly/${entrySlug(entry)}` : `/weekly/${entry.data.issue}`;
 ---
 
 <ArticleLayout
   title={entry.data.title}
   description={description}
   pubDate={entry.data.pubDate}
-  category={`第 ${entry.data.issue} 期`}
+  category={weeklyCategoryLabel(entry)}
   tags={entry.data.tags}
   image={entry.data.image}
   showCover={Boolean(entry.data.image)}
-  originalPath={entry.data.originalSlug ? `/columns/${entry.data.originalSlug}` : `/weekly/${entry.data.issue}`}
+  originalPath={entry.data.originalSlug ? `/columns/${entry.data.originalSlug}` : detailPath}
 >
   <Content />
-  <nav slot="after-content" class="issue-nav" aria-label="周刊翻页">
+  <nav slot="after-content" class="issue-nav" aria-label={summary ? "年度总结翻页" : "周刊翻页"}>
     <div class="issue-nav-item">
       {prevIssue ? (
-        <a href={`/weekly/${prevIssue.data.issue}/`} rel="prev">
-          <span class="issue-nav-label">← 上一期</span>
+        <a href={weeklyEntryPath(prevIssue)} rel="prev">
+          <span class="issue-nav-label">{summary ? "← 上一篇" : "← 上一期"}</span>
           <strong>{prevIssue.data.title}</strong>
         </a>
       ) : null}
     </div>
     <div class="issue-nav-item issue-nav-next">
       {nextIssue ? (
-        <a href={`/weekly/${nextIssue.data.issue}/`} rel="next">
-          <span class="issue-nav-label">下一期 →</span>
+        <a href={weeklyEntryPath(nextIssue)} rel="next">
+          <span class="issue-nav-label">{summary ? "下一篇 →" : "下一期 →"}</span>
           <strong>{nextIssue.data.title}</strong>
         </a>
       ) : null}

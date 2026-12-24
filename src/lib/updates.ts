@@ -1,5 +1,5 @@
 import type { BlogEntry, WeeklyEntry } from "./content";
-import { blogCardDescription, entrySlug, isPublished, weeklyCardDescription } from "./content";
+import { blogCardDescription, entrySlug, isPublished, weeklyCardDescription, weeklyEntryPath } from "./content";
 import { stripMarkdownLinks } from "./markdown";
 
 export interface UpdateItem {
@@ -91,8 +91,8 @@ function buildWeeklyUpdates(weekly: WeeklyEntry[] = []): SortableUpdateItem[] {
     date: dateKey(item.data.pubDate),
     title: item.data.title,
     description: compactText(weeklyCardDescription(item)),
-    url: `/weekly/${item.data.issue}/`,
-    type: "周刊",
+    url: weeklyEntryPath(item),
+    type: item.data.kind === "summary" ? "年度总结" : "周刊",
     sortTime: item.data.pubDate.valueOf(),
     priority: 15,
   }));

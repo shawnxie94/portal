@@ -3,17 +3,18 @@ import ArticleCard from "./ArticleCard.astro";
 import PageHeader from "./PageHeader.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import type { WeeklyEntry } from "../lib/content";
-import { weeklyCardDescription } from "../lib/content";
+import { weeklyCardDescription, weeklyCategoryLabel, weeklyEntryPath } from "../lib/content";
 
 interface Props {
   items: WeeklyEntry[];
   currentPage: number;
   lastPage: number;
   years: { year: number; count: number }[];
+  totalCount: number;
   activeYear?: number;
 }
 
-const { items, currentPage, lastPage, years, activeYear } = Astro.props;
+const { items, currentPage, lastPage, years, totalCount, activeYear } = Astro.props;
 const pageUrl = (page: number) => {
   if (activeYear) {
     return page <= 1 ? `/weekly/year/${activeYear}/` : `/weekly/year/${activeYear}/page/${page}/`;
@@ -21,8 +22,8 @@ const pageUrl = (page: number) => {
   return page <= 1 ? "/weekly/" : `/weekly/page/${page}/`;
 };
 const pages = Array.from({ length: lastPage }, (_, index) => index + 1);
-const titleSuffix = `${activeYear ? `${activeYear} 年` : ""}${currentPage > 1 ? ` 第 ${currentPage} 页` : ""}`;
-const title = titleSuffix ? `肖恩技术周刊 - ${titleSuffix.trim()}` : "肖恩技术周刊";
+const titleSuffix = `${activeYear ? `${activeYear} 年` : ""}${currentPage > 1 ? ` 第 ${currentPage} 页` : ""}`.trim();
+const title = titleSuffix ? `肖恩技术周刊 - ${titleSuffix}` : "肖恩技术周刊";
 ---
 
 <BaseLayout title={title} description="肖恩技术周刊归档，持续记录 AI、工程效率与技术观察。">
@@ -33,11 +34,11 @@ const title = titleSuffix ? `肖恩技术周刊 - ${titleSuffix.trim()}` : "肖�
     </a>
   </PageHeader>
   <div class="shell">
-    <section class="section blog-filter-panel" aria-label="周刊年份筛选">
+    <section class="section blog-filter-panel" aria-label="周刊分类筛选">
       <div class="filter-toolbar">
         <div class="filter-group">
           <div class="filter-options" data-filter-group="year">
-            <a class="filter-button" href="/weekly/" aria-pressed={activeYear ? "false" : "true"}>全部</a>
+            <a class="filter-button" href="/weekly/" aria-pressed={activeYear ? "false" : "true"}>全部<span>{totalCount}</span></a>
             {years.map(({ year, count }) => (
               <a class="filter-button" href={`/weekly/year/${year}/`} aria-pressed={activeYear === year ? "true" : "false"}>
                 {year}<span>{count}</span>
@@ -51,11 +52,11 @@ const title = titleSuffix ? `肖恩技术周刊 - ${titleSuffix.trim()}` : "肖�
       <div class="article-list">
         {items.map((item) => (
           <ArticleCard
-            href={`/weekly/${item.data.issue}/`}
+            href={weeklyEntryPath(item)}
             title={item.data.title}
             description={weeklyCardDescription(item)}
             date={item.data.pubDate}
-            category={`第 ${item.data.issue} 期`}
+            category={weeklyCategoryLabel(item)}
           />
         ))}
       </div>

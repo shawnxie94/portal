@@ -508,6 +508,7 @@ img[data-lightbox="true"] {
   font-size: 0.82rem;
   font-weight: 680;
   text-transform: uppercase;
+  text-decoration: none;
 }
 
 .filter-button span {

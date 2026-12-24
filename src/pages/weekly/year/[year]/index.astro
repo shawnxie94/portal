@@ -1,0 +1,23 @@
+---
+import { getCollection } from "astro:content";
+import WeeklyList from "../../../../components/WeeklyList.astro";
+import { isPublished, sortByIssue, weeklyYearCounts } from "../../../../lib/content";
+
+export async function getStaticPaths() {
+  const issues = sortByIssue((await getCollection("weekly")).filter(isPublished));
+  return weeklyYearCounts(issues).map(({ year }) => ({
+    params: { year: String(year) },
+  }));
+}
+
+const PAGE_SIZE = 12;
+const { year } = Astro.params;
+const issues = sortByIssue((await getCollection("weekly")).filter(isPublished));
+const years = weeklyYearCounts(issues);
+const activeYear = Number(year);
+const yearIssues = issues.filter((issue) => issue.data.pubDate.getUTCFullYear() === activeYear);
+const lastPage = Math.max(1, Math.ceil(yearIssues.length / PAGE_SIZE));
+const items = yearIssues.slice(0, PAGE_SIZE);
+---
+
+<WeeklyList items={items} currentPage={1} lastPage={lastPage} years={years} activeYear={activeYear} />

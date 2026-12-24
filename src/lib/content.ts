@@ -32,6 +32,13 @@ export function groupBy<T>(items: T[], getKey: (item: T) => string) {
   return groups;
 }
 
+export function weeklyYearCounts(issues: WeeklyEntry[]) {
+  const counts = groupBy(issues, (issue) => String(issue.data.pubDate.getUTCFullYear()));
+  return [...counts.entries()]
+    .map(([year, items]) => ({ year: Number(year), count: items.length }))
+    .sort((a, b) => b.year - a.year);
+}
+
 export function isPublished<T extends { data: { draft?: boolean } }>(entry: T) {
   return entry.data.draft !== true;
 }

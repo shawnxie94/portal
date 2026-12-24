@@ -1,12 +1,13 @@
 ---
 import { getCollection } from "astro:content";
 import WeeklyList from "../../components/WeeklyList.astro";
-import { isPublished, sortByIssue } from "../../lib/content";
+import { isPublished, sortByIssue, weeklyYearCounts } from "../../lib/content";
 
 const PAGE_SIZE = 12;
 const issues = sortByIssue((await getCollection("weekly")).filter(isPublished));
+const years = weeklyYearCounts(issues);
 const lastPage = Math.max(1, Math.ceil(issues.length / PAGE_SIZE));
 const items = issues.slice(0, PAGE_SIZE);
 ---
 
-<WeeklyList items={items} currentPage={1} lastPage={lastPage} />
+<WeeklyList items={items} currentPage={1} lastPage={lastPage} years={years} />

@@ -9,22 +9,44 @@ interface Props {
   items: WeeklyEntry[];
   currentPage: number;
   lastPage: number;
+  years: { year: number; count: number }[];
+  activeYear?: number;
 }
 
-const { items, currentPage, lastPage } = Astro.props;
-const pageUrl = (page: number) => (page <= 1 ? "/weekly/" : `/weekly/page/${page}/`);
+const { items, currentPage, lastPage, years, activeYear } = Astro.props;
+const pageUrl = (page: number) => {
+  if (activeYear) {
+    return page <= 1 ? `/weekly/year/${activeYear}/` : `/weekly/year/${activeYear}/page/${page}/`;
+  }
+  return page <= 1 ? "/weekly/" : `/weekly/page/${page}/`;
+};
 const pages = Array.from({ length: lastPage }, (_, index) => index + 1);
-const title = currentPage > 1 ? `肖恩技术周刊 - 第 ${currentPage} 页` : "肖恩技术周刊";
+const titleSuffix = `${activeYear ? `${activeYear} 年` : ""}${currentPage > 1 ? ` 第 ${currentPage} 页` : ""}`;
+const title = titleSuffix ? `肖恩技术周刊 - ${titleSuffix.trim()}` : "肖恩技术周刊";
 ---
 
 <BaseLayout title={title} description="肖恩技术周刊归档，持续记录 AI、工程效率与技术观察。">
-  <PageHeader eyebrow="Weekly" title="肖恩技术周刊">
+  <PageHeader eyebrow="Weekly" title="肖恩技术周刊" description="精选高信噪比的技术观察与周度思考。">
     <a slot="meta" class="page-header-link" href="/weekly/rss.xml">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.6 17.2a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6ZM3.8 9.6c5.85 0 10.6 4.75 10.6 10.6h-2.55a8.05 8.05 0 0 0-8.05-8.05V9.6Zm0-6.4c9.39 0 17 7.61 17 17h-2.55c0-7.98-6.47-14.45-14.45-14.45V3.2Z" /></svg>
       <span>RSS 订阅</span>
     </a>
   </PageHeader>
   <div class="shell">
+    <section class="section blog-filter-panel" aria-label="周刊年份筛选">
+      <div class="filter-toolbar">
+        <div class="filter-group">
+          <div class="filter-options" data-filter-group="year">
+            <a class="filter-button" href="/weekly/" aria-pressed={activeYear ? "false" : "true"}>全部</a>
+            {years.map(({ year, count }) => (
+              <a class="filter-button" href={`/weekly/year/${year}/`} aria-pressed={activeYear === year ? "true" : "false"}>
+                {year}<span>{count}</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
     <section class="section">
       <div class="article-list">
         {items.map((item) => (

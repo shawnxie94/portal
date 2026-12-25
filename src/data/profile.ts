@@ -14,5 +14,5 @@ export const profile = {
   avatar: "/image.png",
   email: "mailto:xiexiao064@gmail.com",
   bio: "在AI浪潮下保持活人感，持续生产有价值的技术内容。",
-  focus: ["AI Agent", "效率工作流", "独立开发", "内容创作"],
+  focus: ["创业中", "AI Agent", "效率工作流", "独立开发", "内容创作"],
 };

@@ -8,12 +8,22 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import { affItems } from "../data/aff";
 import { profile, site } from "../data/profile";
 import { projects } from "../data/projects.mjs";
-import { blogCardDescription, entrySlug, isPublished, sortByDate } from "../lib/content";
+import {
+  blogCardDescription,
+  entrySlug,
+  isPublished,
+  sortByDate,
+  sortWeeklyByDate,
+  weeklyCardDescription,
+  weeklyCategoryLabel,
+  weeklyEntryPath,
+} from "../lib/content";
 import { buildUpdates } from "../lib/updates";
 
 const publishedPosts = (await getCollection("blog")).filter(isPublished);
 const publishedWeekly = (await getCollection("weekly")).filter(isPublished);
 const posts = sortByDate([...publishedPosts]).slice(0, 3);
+const latestWeekly = sortWeeklyByDate([...publishedWeekly]).slice(0, 3);
 const featuredProjects = projects.filter((project) => project.featured).slice(0, 3);
 const updates = buildUpdates({ posts: publishedPosts, weekly: publishedWeekly, projects, affItems });
 ---
@@ -89,6 +99,20 @@ const updates = buildUpdates({ posts: publishedPosts, weekly: publishedWeekly, p
             description={blogCardDescription(post)}
             date={post.data.pubDate}
             category={post.data.category}
+          />
+        ))}
+      </div>
+    </Section>
+
+    <Section title="最新周刊" href="/weekly/" linkLabel="查看全部">
+      <div class="article-list">
+        {latestWeekly.map((item) => (
+          <ArticleCard
+            href={weeklyEntryPath(item)}
+            title={item.data.title}
+            description={weeklyCardDescription(item)}
+            date={item.data.pubDate}
+            category={weeklyCategoryLabel(item)}
           />
         ))}
       </div>

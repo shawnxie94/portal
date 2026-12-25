@@ -27,6 +27,28 @@ const wechatChannel = channels.find((channel) => channel.name === "微信公众�
       </div>
     </Section>
 
+    <Section title="正在做的事">
+      <div class="venture-card">
+        <div class="venture-copy">
+          <h3>涌现智元（EMERGEN）</h3>
+          <p>
+            目前正在创业，创立「涌现智元（西安）科技有限公司（EMERGEN）」，专注于 AI 应用开发，为企业打造 AI 智能体，推动人工智能与业务深度融合，希望借助 AI 让您把更多时间留给思考和创造。
+          </p>
+          <p class="venture-meta">办公地址：秦创原金融中心·创业者港湾 205 室</p>
+        </div>
+        <div class="venture-media">
+          <img
+            src="/images/weekly/2026-12-weekly-98-emergen.webp"
+            alt="涌现智元（西安）科技有限公司（EMERGEN）名片"
+            width="1320"
+            height="1503"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      </div>
+    </Section>
+
     <Section title="了解我" href={growthHref} linkLabel="查看更多">
       <div class="article-list">
         {growthPosts.map((post) => (
@@ -83,6 +105,57 @@ const wechatChannel = channels.find((channel) => channel.name === "微信公众�
 </BaseLayout>
 
 <style>
+  .venture-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 320px);
+    gap: 24px;
+    align-items: center;
+    padding: 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+
+  .venture-copy {
+    display: grid;
+    min-width: 0;
+    gap: 12px;
+  }
+
+  .venture-copy h3 {
+    margin: 0;
+    font-size: 1.08rem;
+    line-height: 1.35;
+  }
+
+  .venture-copy p {
+    margin: 0;
+    color: var(--muted);
+    line-height: 1.78;
+  }
+
+  .venture-copy .venture-meta {
+    padding-top: 12px;
+    color: var(--subtle);
+    font-size: 0.9rem;
+    border-top: 1px solid rgba(21, 21, 21, 0.14);
+  }
+
+  .venture-media {
+    justify-self: end;
+    width: 100%;
+    max-width: 320px;
+  }
+
+  .venture-media img {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+
   .channel-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -128,6 +201,17 @@ const wechatChannel = channels.find((channel) => channel.name === "微信公众�
   }
 
   @media (max-width: 760px) {
+    .venture-card {
+      grid-template-columns: 1fr;
+      gap: 18px;
+      padding: 16px;
+    }
+
+    .venture-media {
+      justify-self: start;
+      max-width: 320px;
+    }
+
     .channel-grid {
       grid-template-columns: 1fr;
     }

@@ -1,0 +1,8 @@
+---
+import WeeklyList from "../../../components/WeeklyList.astro";
+import { getWeeklyArchive, firstWeeklyPage } from "../../../lib/content";
+
+const { summaries, counts } = await getWeeklyArchive();
+---
+
+<WeeklyList {...firstWeeklyPage(summaries)} counts={counts} active="summary" />

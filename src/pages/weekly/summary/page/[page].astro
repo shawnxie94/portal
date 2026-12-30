@@ -1,0 +1,15 @@
+---
+import type { GetStaticPathsOptions } from "astro";
+import WeeklyList from "../../../../components/WeeklyList.astro";
+import { getWeeklyArchive, weeklyPageSize } from "../../../../lib/content";
+
+export async function getStaticPaths({ paginate }: GetStaticPathsOptions) {
+  const { summaries, counts } = await getWeeklyArchive();
+  return paginate(summaries, { pageSize: weeklyPageSize, props: { counts } })
+    .filter((entry) => entry.params.page !== "1");
+}
+
+const { page, counts } = Astro.props;
+---
+
+<WeeklyList items={page.data} currentPage={page.currentPage} lastPage={page.lastPage} counts={counts} active="summary" />

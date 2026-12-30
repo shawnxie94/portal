@@ -1,13 +1,8 @@
 ---
-import { getCollection } from "astro:content";
 import WeeklyList from "../../components/WeeklyList.astro";
-import { isPublished, sortWeeklyByDate, weeklyYearCounts } from "../../lib/content";
+import { getWeeklyArchive, firstWeeklyPage } from "../../lib/content";
 
-const PAGE_SIZE = 12;
-const entries = sortWeeklyByDate((await getCollection("weekly")).filter(isPublished));
-const years = weeklyYearCounts(entries);
-const lastPage = Math.max(1, Math.ceil(entries.length / PAGE_SIZE));
-const items = entries.slice(0, PAGE_SIZE);
+const { entries, counts } = await getWeeklyArchive();
 ---
 
-<WeeklyList items={items} currentPage={1} lastPage={lastPage} years={years} totalCount={entries.length} />
+<WeeklyList {...firstWeeklyPage(entries)} counts={counts} />

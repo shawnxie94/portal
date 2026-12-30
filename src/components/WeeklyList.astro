@@ -2,31 +2,31 @@
 import ArticleCard from "./ArticleCard.astro";
 import PageHeader from "./PageHeader.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import type { WeeklyEntry } from "../lib/content";
+import type { getWeeklyArchive, WeeklyEntry } from "../lib/content";
 import { weeklyCardDescription, weeklyCategoryLabel, weeklyEntryPath } from "../lib/content";
 
 interface Props {
   items: WeeklyEntry[];
   currentPage: number;
   lastPage: number;
-  years: { year: number; count: number }[];
-  totalCount: number;
-  activeYear?: number;
+  counts: Awaited<ReturnType<typeof getWeeklyArchive>>["counts"];
+  active?: string;
 }
 
-const { items, currentPage, lastPage, years, totalCount, activeYear } = Astro.props;
-const pageUrl = (page: number) => {
-  if (activeYear) {
-    return page <= 1 ? `/weekly/year/${activeYear}/` : `/weekly/year/${activeYear}/page/${page}/`;
-  }
-  return page <= 1 ? "/weekly/" : `/weekly/page/${page}/`;
-};
+const { items, currentPage, lastPage, counts, active } = Astro.props;
+const summary = active === "summary";
+const base = summary ? "/weekly/summary/" : active ? `/weekly/year/${active}/` : "/weekly/";
+const pageUrl = (page: number) => page <= 1 ? base : `${base}page/${page}/`;
 const pages = Array.from({ length: lastPage }, (_, index) => index + 1);
-const titleSuffix = `${activeYear ? `${activeYear} 年` : ""}${currentPage > 1 ? ` 第 ${currentPage} 页` : ""}`.trim();
+const label = summary ? "年度总结" : active ? `${active} 年` : "";
+const titleSuffix = `${label}${currentPage > 1 ? ` 第 ${currentPage} 页` : ""}`.trim();
 const title = titleSuffix ? `肖恩技术周刊 - ${titleSuffix}` : "肖恩技术周刊";
+const description = summary
+  ? "肖恩技术周刊年度总结，回顾每年的技术观察与思考。"
+  : `肖恩技术周刊${label}归档，持续记录 AI、工程效率与技术观察。`;
 ---
 
-<BaseLayout title={title} description="肖恩技术周刊归档，持续记录 AI、工程效率与技术观察。">
+<BaseLayout title={title} description={description}>
   <PageHeader eyebrow="Weekly" title="肖恩技术周刊" description="精选高信噪比的技术观察与周度思考。">
     <a slot="meta" class="page-header-link" href="/weekly/rss.xml">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.6 17.2a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6ZM3.8 9.6c5.85 0 10.6 4.75 10.6 10.6h-2.55a8.05 8.05 0 0 0-8.05-8.05V9.6Zm0-6.4c9.39 0 17 7.61 17 17h-2.55c0-7.98-6.47-14.45-14.45-14.45V3.2Z" /></svg>
@@ -38,12 +38,15 @@ const title = titleSuffix ? `肖恩技术周刊 - ${titleSuffix}` : "肖恩技�
       <div class="filter-toolbar">
         <div class="filter-group">
           <div class="filter-options" data-filter-group="year">
-            <a class="filter-button" href="/weekly/" aria-pressed={activeYear ? "false" : "true"}>全部<span>{totalCount}</span></a>
-            {years.map(({ year, count }) => (
-              <a class="filter-button" href={`/weekly/year/${year}/`} aria-pressed={activeYear === year ? "true" : "false"}>
+            <a class="filter-button" href="/weekly/" aria-pressed={active ? "false" : "true"}>全部<span>{counts.total}</span></a>
+            {counts.years.map(({ year, count }) => (
+              <a class="filter-button" href={`/weekly/year/${year}/`} aria-pressed={active === year ? "true" : "false"}>
                 {year}<span>{count}</span>
               </a>
             ))}
+            <a class="filter-button" href="/weekly/summary/" aria-pressed={summary ? "true" : "false"}>
+              年度总结<span>{counts.summaries}</span>
+            </a>
           </div>
         </div>
       </div>
@@ -60,6 +63,7 @@ const title = titleSuffix ? `肖恩技术周刊 - ${titleSuffix}` : "肖恩技�
           />
         ))}
       </div>
+      {items.length === 0 && <p class="empty-state">{summary ? "暂无年度总结。" : "暂无周刊。"}</p>}
       {lastPage > 1 && (
         <nav class="pagination" aria-label="周刊分页">
           {currentPage > 1 ? (

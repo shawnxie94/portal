@@ -1,4 +1,4 @@
-import type { CollectionEntry } from "astro:content";
+import { getCollection, type CollectionEntry } from "astro:content";
 
 export type BlogEntry = CollectionEntry<"blog">;
 export type WeeklyEntry = CollectionEntry<"weekly">;
@@ -49,11 +49,30 @@ export function groupBy<T>(items: T[], getKey: (item: T) => string) {
   return groups;
 }
 
-export function weeklyYearCounts(entries: WeeklyEntry[]) {
-  const counts = groupBy(entries, (entry) => String(entry.data.pubDate.getUTCFullYear()));
-  return [...counts.entries()]
-    .map(([year, items]) => ({ year: Number(year), count: items.length }))
-    .sort((a, b) => b.year - a.year);
+export const weeklyPageSize = 12;
+
+export async function getWeeklyArchive() {
+  const entries = sortWeeklyByDate(await getCollection("weekly", isPublished));
+  const groups = groupBy(entries, (entry) =>
+    isWeeklySummary(entry) ? "summary" : String(entry.data.pubDate.getUTCFullYear()),
+  );
+  const summaries = groups.get("summary") ?? [];
+  groups.delete("summary");
+  const years = [...groups].map(([year, issues]) => ({ year, issues }));
+  const counts = {
+    total: entries.length,
+    summaries: summaries.length,
+    years: years.map(({ year, issues }) => ({ year, count: issues.length })),
+  };
+  return { entries, summaries, years, counts };
+}
+
+export function firstWeeklyPage(entries: WeeklyEntry[]) {
+  return {
+    items: entries.slice(0, weeklyPageSize),
+    currentPage: 1,
+    lastPage: Math.max(1, Math.ceil(entries.length / weeklyPageSize)),
+  };
 }
 
 export function isPublished<T extends { data: { draft?: boolean } }>(entry: T) {

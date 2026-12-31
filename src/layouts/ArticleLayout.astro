@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "./BaseLayout.astro";
 import Comments from "../components/Comments.astro";
+import EmergenCard from "../components/EmergenCard.astro";
 import { profile, site } from "../data/profile";
 import { formatDate } from "../lib/content";
 
@@ -79,6 +80,9 @@ const articleJsonLd = {
       )}
       <slot />
     </div>
+    <aside class="article-emergen" aria-label="涌现智元">
+      <EmergenCard variant="article" />
+    </aside>
     <slot name="after-content" />
     <Comments discussionTerm={originalPath} />
   </article>

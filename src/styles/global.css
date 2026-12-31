@@ -669,6 +669,12 @@ img[data-lightbox="true"] {
   margin: 0 auto;
 }
 
+.article-emergen {
+  margin-top: 36px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+
 .issue-nav {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -676,6 +682,10 @@ img[data-lightbox="true"] {
   margin-top: 48px;
   padding-top: 24px;
   border-top: 1px solid var(--border);
+}
+
+.article-emergen + .issue-nav {
+  margin-top: 28px;
 }
 
 .issue-nav-item a {

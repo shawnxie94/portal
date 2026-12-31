@@ -1,0 +1,152 @@
+---
+interface Props {
+  variant?: "default" | "article";
+}
+
+const { variant = "default" } = Astro.props;
+---
+
+<div
+  class:list={["venture-card", { "venture-card--article": variant === "article" }]}
+  data-emergen-card
+>
+  <div class="venture-copy">
+    <h3>肖恩 涌现智元（EMERGEN）CTO</h3>
+    <p>
+      带队做企业级 AI 应用开发，专注把真正能落地的 AI 智能体融进业务流程。
+    </p>
+    <p>
+      如果你或团队正在评估 AI 智能体落地、需要工程化开发支持，或想聊聊 Agent 实践，欢迎联系交流。
+    </p>
+    <p class="venture-meta">办公地址：秦创原金融中心·创业者港湾 205 室</p>
+  </div>
+  <div class="venture-media">
+    <img
+      src="/images/weekly/emergen-contact-badge.webp"
+      alt="涌现智元（EMERGEN）联系方式"
+      width="880"
+      height="453"
+      loading="lazy"
+      decoding="async"
+    />
+  </div>
+</div>
+
+<style>
+  .venture-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    padding: 22px 26px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+
+  .venture-copy {
+    display: grid;
+    min-width: 0;
+    gap: 10px;
+    padding-right: 28px;
+  }
+
+  .venture-copy h3 {
+    margin: 0;
+    font-size: 1.06rem;
+    line-height: 1.35;
+  }
+
+  .venture-copy p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.72;
+  }
+
+  .venture-copy .venture-meta {
+    margin-top: 2px;
+    padding-top: 10px;
+    color: var(--subtle);
+    font-size: 0.86rem;
+    line-height: 1.5;
+    border-top: 1px solid rgba(21, 21, 21, 0.12);
+  }
+
+  .venture-media {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-left: 28px;
+    border-left: 1px solid rgba(21, 21, 21, 0.12);
+  }
+
+  .venture-media img {
+    display: block;
+    width: 250px;
+    max-width: 100%;
+    height: auto;
+    background: #ffffff;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .venture-card--article {
+    padding: 18px 22px;
+  }
+
+  .venture-card--article .venture-copy {
+    gap: 8px;
+    padding-right: 22px;
+  }
+
+  .venture-card--article .venture-copy h3 {
+    font-size: 1.02rem;
+  }
+
+  .venture-card--article .venture-copy p {
+    font-size: 0.92rem;
+    line-height: 1.68;
+  }
+
+  .venture-card--article .venture-copy .venture-meta {
+    margin-top: 2px;
+    padding-top: 8px;
+    font-size: 0.84rem;
+  }
+
+  .venture-card--article .venture-media {
+    padding-left: 22px;
+  }
+
+  .venture-card--article .venture-media img {
+    width: 236px;
+  }
+
+  @media (max-width: 760px) {
+    .venture-card,
+    .venture-card--article {
+      grid-template-columns: 1fr;
+      padding: 16px 18px;
+    }
+
+    .venture-copy,
+    .venture-card--article .venture-copy {
+      padding-right: 0;
+      padding-bottom: 14px;
+    }
+
+    .venture-media,
+    .venture-card--article .venture-media {
+      padding-top: 14px;
+      padding-left: 0;
+      border-top: 1px solid rgba(21, 21, 21, 0.12);
+      border-left: 0;
+    }
+
+    .venture-media img,
+    .venture-card--article .venture-media img {
+      width: 100%;
+      max-width: 248px;
+    }
+  }
+</style>
